@@ -1,0 +1,44 @@
+project_id = "kcadcretoxnsirsdaihw"
+
+[functions.refresh-oauth-token]
+verify_jwt = false
+
+[functions.create-ghl-user]
+verify_jwt = false
+
+[functions.toggle-reseller-status]
+verify_jwt = false
+
+[functions.hotmart-webhook]
+verify_jwt = false
+
+[functions.check-connection]
+verify_jwt = false
+
+[functions.update-ghl-user]
+verify_jwt = false
+
+[functions.recreate-ghl-user]
+verify_jwt = false
+
+[functions.debug-compare-users]
+verify_jwt = false
+
+[functions.debug-fix-transfer]
+verify_jwt = false
+
+[functions.debug-scopes-diff]
+verify_jwt = false
+
+[functions.debug-force-scopes]
+verify_jwt = false
+
+[functions.cleanup-backstage-menu]
+verify_jwt = false
+
+[functions.hotmart-reseller-webhook]
+verify_jwt = false
+
+[functions.get-logos-map]
+verify_jwt = false
+

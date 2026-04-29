@@ -1,0 +1,1 @@
+UPDATE profiles SET ghl_user_id = 'QWD3E2LhDE45g14hxAPf' WHERE email = 'martaresa44@gmail.com';

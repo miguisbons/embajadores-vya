@@ -1,0 +1,2 @@
+UPDATE public.profiles SET ghl_user_id = '3zYC7wdGzhNG0nfWiE9t' WHERE email = 'core.mtc@gmail.com';
+UPDATE public.profiles SET ghl_user_id = 'vgqlGzGHQN2dpKVSCsb1' WHERE email = 'ronalcito007@hotmail.com';

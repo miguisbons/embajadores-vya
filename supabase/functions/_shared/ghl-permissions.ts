@@ -1,0 +1,80 @@
+/**
+ * Canonical GHL permissions for all user creation/update functions.
+ * SINGLE SOURCE OF TRUTH — import from here, never copy-paste.
+ * 
+ * NOTE: GHL's POST/PUT /users/ API does NOT accept a `scopes` array.
+ * Sending scopes causes a 422 "each value in scopes must be a valid enum value" error.
+ * Only `permissions` (boolean flags) are accepted for user management.
+ */
+
+export const fullPermissions = {
+  adPublishingEnabled: true,
+  adPublishingReadOnly: false,
+  adwordsReportingEnabled: true,
+  affiliateManagerEnabled: true,
+  agentReportingEnabled: true,
+  appointmentsEnabled: true,
+  assignedDataOnly: false,
+  attributionsReportingEnabled: true,
+  bloggingEnabled: true,
+  botService: true,
+  bulkRequestsEnabled: true,
+  campaignsEnabled: true,
+  campaignsReadOnly: false,
+  cancelSubscriptionEnabled: true,
+  certificatesEnabled: true,
+  communitiesEnabled: true,
+  contactsEnabled: true,
+  contentAiEnabled: true,
+  conversationsEnabled: true,
+  customMenuLinkReadOnly: true,
+  customMenuLinkWrite: true,
+  dashboardStatsEnabled: true,
+  exportPaymentsEnabled: true,
+  facebookAdsReportingEnabled: true,
+  funnelsEnabled: true,
+  gokollabEnabled: true,
+  invoiceEnabled: true,
+  leadValueEnabled: true,
+  marketingEnabled: true,
+  mediaStorageEnabled: true,
+  membershipEnabled: true,
+  onlineListingsEnabled: true,
+  opportunitiesBulkActionsEnabled: true,
+  opportunitiesEnabled: true,
+  paymentsEnabled: true,
+  phoneCallEnabled: true,
+  recordPaymentEnabled: true,
+  refundsEnabled: true,
+  reportingEnabled: true,
+  reviewsEnabled: true,
+  settingsEnabled: true,
+  socialPlanner: true,
+  tagsEnabled: true,
+  triggersEnabled: true,
+  websitesEnabled: true,
+  wordpressEnabled: true,
+  workflowsEnabled: true,
+  workflowsReadOnly: false,
+  subAccountsEnabled: true,
+  subAccountTransfersEnabled: true,
+  locationBillingEnabled: true,
+  // User Management — historically GHL omits this even when cloning template
+  usersEnabled: true,
+  usersReadOnly: false,
+  usersWrite: true,
+  userManagementEnabled: true,
+  manageUsersEnabled: true,
+  staffEnabled: true,
+  teamEnabled: true,
+  teamManagementEnabled: true,
+  roleManagementEnabled: true,
+  // Reviews AI — Gestionar Agentes IA de Reseñas
+  reviewsAiEnabled: true,
+  aiAgentsEnabled: true,
+  // GBP Optimization — Google Business Profile
+  gbpEnabled: true,
+  gbpOptimizationEnabled: true,
+  googleBusinessProfileEnabled: true,
+}
+

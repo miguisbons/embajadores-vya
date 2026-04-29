@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vackstages design system: deep navy + emerald + royal blue */
+
+@layer base {
+  :root {
+    /* Deep navy background */
+    --background: 220 60% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 50% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 50% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Emerald primary */
+    --primary: 160 84% 39%;
+    --primary-foreground: 220 60% 5%;
+
+    /* Royal blue secondary */
+    --secondary: 217 91% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 40% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 215 40% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 40% 22%;
+    --input: 215 40% 22%;
+    --ring: 160 84% 45%;
+
+    --radius: 0.75rem;
+
+    /* Vackstages brand tokens */
+    --emerald: 160 84% 39%;
+    --emerald-light: 160 70% 50%;
+    --emerald-glow: 160 100% 45%;
+    --royal-blue: 217 91% 60%;
+    --royal-blue-light: 213 94% 68%;
+    --royal-blue-glow: 217 91% 65%;
+    --dark: 220 60% 5%;
+    --dark-light: 215 50% 10%;
+    --silver: 210 20% 80%;
+    --silver-light: 210 40% 95%;
+
+    /* Brand gradient */
+    --gradient-brand: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(217 91% 60%) 100%);
+    --gradient-brand-soft: linear-gradient(135deg, hsl(160 84% 39% / 0.15) 0%, hsl(217 91% 60% / 0.15) 100%);
+
+    /* Sidebar */
+    --sidebar-background: 222 65% 4%;
+    --sidebar-foreground: 210 30% 90%;
+    --sidebar-primary: 160 84% 45%;
+    --sidebar-primary-foreground: 222 65% 4%;
+    --sidebar-accent: 215 50% 10%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 40% 18%;
+    --sidebar-ring: 160 84% 50%;
+
+    /* Wave colors */
+    --wave-start: 222 65% 4%;
+    --wave-mid: 215 70% 15%;
+    --wave-end: 217 91% 35%;
+  }
+
+  .light {
+    /* Modo claro — Core by VA */
+    --background: 210 40% 98%;
+    --foreground: 220 60% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 60% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 60% 8%;
+    --primary: 160 84% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 91% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 25% 94%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 215 25% 92%;
+    --accent-foreground: 220 60% 8%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 160 84% 40%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 40% 20%;
+    --sidebar-primary: 160 84% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 94%;
+    --sidebar-accent-foreground: 220 40% 20%;
+    --sidebar-border: 215 20% 88%;
+    --sidebar-ring: 160 84% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-brand-gradient {
+    background-image: var(--gradient-brand);
+  }
+  .bg-brand-gradient-soft {
+    background-image: var(--gradient-brand-soft);
+  }
+  .text-brand-gradient {
+    background-image: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-brand-gradient {
+    border-image: var(--gradient-brand) 1;
+  }
+}
+
+/* Wave gradient — Vackstages emerald + royal blue on navy */
+@keyframes wave-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 25px) scale(0.95); }
+}
+
+.wave-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--wave-start)) 0%,
+    hsl(215 60% 8%) 30%,
+    hsl(var(--wave-mid)) 60%,
+    hsl(var(--wave-end)) 100%
+  );
+  background-size: 200% 200%;
+  animation: wave-flow 18s ease-in-out infinite;
+}
+
+.wave-overlay {
+  background:
+    radial-gradient(ellipse at 70% 30%, hsla(160, 84%, 45%, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 30% 70%, hsla(217, 91%, 60%, 0.15) 0%, transparent 55%);
+  animation: glow-pulse 5s ease-in-out infinite;
+}
+
+.brand-blob {
+  filter: blur(60px);
+  animation: blob-float 14s ease-in-out infinite;
+}
+
+.emerald-glow {
+  box-shadow:
+    0 0 20px hsla(160, 84%, 45%, 0.3),
+    0 0 40px hsla(160, 84%, 45%, 0.1);
+}
+
+.brand-glow {
+  box-shadow:
+    0 0 24px hsla(160, 84%, 45%, 0.25),
+    0 0 48px hsla(217, 91%, 60%, 0.15);
+}
+
+.text-glow {
+  text-shadow:
+    0 0 10px hsla(160, 84%, 45%, 0.5),
+    0 0 20px hsla(217, 91%, 60%, 0.3);
+}
